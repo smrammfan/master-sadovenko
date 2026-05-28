@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local AI Avatar Demo</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system; margin: 24px; }
+      .wrap { max-width: 960px; display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+      code { background: #f2f2f2; padding: 2px 6px; border-radius: 6px; }
+      pre { background: #f7f7f7; padding: 12px; border-radius: 10px; overflow: auto; }
+      .hint { color: #555; font-size: 13px; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <h2>Local AI Avatar MVP</h2>
+    <div class="wrap">
+      <div>
+        <script async src="/widget/vendor/es-module-shims/es-module-shims.js"></script>
+        <script type="importmap">
+          {
+            "imports": {
+              "three": "/widget/vendor/three/three.module.js",
+              "three/addons/": "/widget/vendor/three/addons/",
+              "@pixiv/three-vrm": "/widget/vendor/three-vrm/three-vrm.module.min.js"
+            }
+          }
+        </script>
+        <script type="module" src="/widget/avatar-widget.js"></script>
+        <campus-avatar
+          api-base="http://localhost:8000"
+          language="en"
+          avatar-url="/widget/models/vroid_cc0/hairsample_male.vrm"
+          avatars="Hair Male|/widget/models/vroid_cc0/hairsample_male.vrm,Avatar D|/widget/models/vroid_cc0/avatarsample_d.vrm,Avatar D (Darkness)|/widget/models/vroid_cc0/avatarsample_d_darkness.vrm,Avatar E|/widget/models/vroid_cc0/avatarsample_e.vrm,Avatar F|/widget/models/vroid_cc0/avatarsample_f.vrm,Avatar G|/widget/models/vroid_cc0/avatarsample_g.vrm,Base Female|/widget/models/vroid_cc0/base_female.vrm,Base Male|/widget/models/vroid_cc0/base_male.vrm,Hair Female|/widget/models/vroid_cc0/hairsample_female.vrm,Default|/widget/models/default.vrm,Sakurada Fumiriya|/widget/models/vroid_cc0/sakurada_fumiriya.vrm,Sendagaya Shino|/widget/models/vroid_cc0/sendagaya_shino.vrm"
+        ></campus-avatar>
+      </div>
+      <div>
+        <p class="hint">
+          Click <b>Record</b>, speak a question, then click <b>Stop</b>.
+          The widget now lets you switch between <b>English</b> and <b>Українська</b>,
+          sends the selected language to <code>/v1/chat</code> and <code>/v1/voice</code>,
+          and plays the matching TTS response.
+        </p>
+        <p>Embed snippet:</p>
+        <pre><code>&lt;script async src="http://localhost:8000/widget/vendor/es-module-shims/es-module-shims.js"&gt;&lt;/script&gt;
+
+&lt;script type="importmap"&gt;
+  {
+    "imports": {
+      "three": "http://localhost:8000/widget/vendor/three/three.module.js",
+      "three/addons/": "http://localhost:8000/widget/vendor/three/addons/",
+      "@pixiv/three-vrm": "http://localhost:8000/widget/vendor/three-vrm/three-vrm.module.min.js"
+    }
+  }
+&lt;/script&gt;
+
+&lt;script type="module" src="http://localhost:8000/widget/avatar-widget.js"&gt;&lt;/script&gt;
+
+&lt;campus-avatar api-base="http://localhost:8000" language="en"&gt;&lt;/campus-avatar&gt;</code></pre>
+        <p>API health: <code>http://localhost:8000/health</code></p>
+        <p class="hint">
+          Optional: add a self-hosted VRM model via
+          <code>avatar-url="/widget/models/avatar.vrm"</code>.
+        </p>
+        <p class="hint">
+          Optional: enable a built-in picker via
+          <code>avatars="Label|/path.vrm,Label2|/path2.vrm"</code>.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
+

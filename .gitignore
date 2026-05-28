@@ -1,0 +1,43 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+server/.venv/
+
+# Local data/artifacts
+data/logs/*.jsonl
+data/eval/
+data/tmp_audio/*
+!data/tmp_audio/.gitkeep
+!data/logs/.gitkeep
+data/**/*.wav
+data/**/*.webm
+data/**/*.ogg
+data/**/*.mp3
+data/**/*.m4a
+data/rag/index.json
+data/whisper_models/
+
+# Voice models (large)
+voices/*.onnx
+voices/*.onnx.json
+voices/*.bin
+voices/*.json
+voices/*.pt
+
+# Local env files
+server/.env
+
+# Logs
+*.log
